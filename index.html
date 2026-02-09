@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Riya Jagani | ML Engineer & Full-Stack Developer</title>
+    <meta name="description"
+        content="Computer Engineering student specializing in Machine Learning, Computer Vision, and Full-Stack Development. Research-driven with industry experience.">
+    <meta name="keywords"
+        content="Riya Jagani, Machine Learning, Computer Vision, Full-Stack Developer, CHARUSAT, Portfolio">
+
+    <!-- OpenGraph Meta Tags -->
+    <meta property="og:title" content="Riya Jagani | ML Engineer & Full-Stack Developer">
+    <meta property="og:description"
+        content="Computer Engineering student specializing in Machine Learning, Computer Vision, and Full-Stack Development.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/assets/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- EmailJS for direct email sending -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-black text-white overflow-x-hidden">
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"
+        class="fixed top-0 left-0 h-1 bg-gradient-to-r from-cyan-500 via-violet-500 to-blue-500 z-50 transition-all duration-300">
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <div id="cursor-glow" class="cursor-glow"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-40 transition-all duration-500">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="logo text-2xl font-bold font-outfit">
+                <span class="gradient-text">RJ</span>
+            </div>
+            <ul class="hidden md:flex space-x-8 font-inter">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="resume.pdf" class="nav-link">Resume</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <!-- Social Links in Header -->
+            <div class="flex items-center space-x-4">
+                <a href="https://github.com/riyajagani" target="_blank"
+                    class="text-gray-300 hover:text-cyan-400 transition-colors duration-300" title="GitHub"
+                    aria-label="GitHub">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/riya-jagani-6834b430a" target="_blank"
+                    class="text-gray-300 hover:text-cyan-400 transition-colors duration-300" title="LinkedIn"
+                    aria-label="LinkedIn">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                </a>
+
+            </div>
+
+            <!-- Theme toggle hidden - dark mode only -->
+            <button id="theme-toggle" class="glass-button p-2 rounded-full" style="display:none">
+                <span class="text-xl">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Three.js Background Container -->
+    <div id="three-container"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center z-10">
+            <div class="hero-content">
+                <h1 class="hero-title text-7xl md:text-9xl font-black font-outfit mb-6">
+                    Hi, I'm <span class="gradient-text">Riya Jagani</span>
+                </h1>
+                <div class="hero-subtitle text-2xl md:text-4xl font-inter font-light mb-12 h-16">
+                    <span id="rotating-text"></span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 cta-buttons">
+                    <a href="#projects" class="magnetic-btn primary-btn">
+                        <span>View Projects</span>
+                        <div class="btn-glow"></div>
+                    </a>
+                    <a href="#" class="magnetic-btn secondary-btn" id="download-resume">
+                        <span>Download Resume</span>
+                        <div class="btn-glow"></div>
+                    </a>
+                    <a href="#contact" class="magnetic-btn tertiary-btn">
+                        <span>Contact Me</span>
+                        <div class="btn-glow"></div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Elements -->
+            <div class="floating-element" style="top: 20%; left: 10%;"></div>
+            <div class="floating-element" style="top: 60%; right: 15%;"></div>
+            <div class="floating-element" style="bottom: 20%; left: 20%;"></div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding relative">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">About Me</h2>
+            <div class="max-w-4xl mx-auto">
+                <!-- About Content -->
+                <div class="about-content">
+                    <div class="glass-card p-8">
+                        <h3 class="text-3xl font-bold mb-4 gradient-text font-outfit">About Me</h3>
+                        <p class="text-lg text-gray-300 mb-4 font-inter leading-relaxed">
+                            I'm a B.Tech Computer Engineering student at CHARUSAT University with a GPA of 9.01/10.00,
+                            passionate about pushing the boundaries of Machine Learning and Full-Stack Development.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-4 font-inter leading-relaxed">
+                            My journey spans from building semantic segmentation models achieving 84.66% accuracy to
+                            developing real-time multi-object tracking systems running at 30 FPS. I've gained hands-on
+                            industry experience as a Full-Stack Developer Intern at BrainyBeam InfoTech, where I worked
+                            with the MERN stack and Agile methodologies.
+                        </p>
+                        <p class="text-lg text-gray-300 font-inter leading-relaxed">
+                            Beyond coding, I represent CHARUSAT at national-level badminton tournaments. I'm ranked in
+                            the Top 5% for NPTEL's Data Structures course and have completed IBM's comprehensive Machine
+                            Learning specialization. I'm always eager to tackle challenging problems and build impactful
+                            solutions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding relative">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Programming Languages -->
+                <div class="skill-card glass-card p-6">
+                    <div class="skill-icon mb-4">💻</div>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Programming Languages</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Java</span>
+                        <span class="skill-badge">C/C++</span>
+                        <span class="skill-badge">Python</span>
+                        <span class="skill-badge">JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Web & Backend -->
+                <div class="skill-card glass-card p-6">
+                    <div class="skill-icon mb-4">🌐</div>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Web & Backend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">HTML/CSS</span>
+                        <span class="skill-badge">React.js</span>
+                        <span class="skill-badge">Node.js</span>
+                        <span class="skill-badge">Express.js</span>
+                        <span class="skill-badge">PHP</span>
+                        <span class="skill-badge">REST APIs</span>
+                    </div>
+                </div>
+
+                <!-- Machine Learning -->
+                <div class="skill-card glass-card p-6">
+                    <div class="skill-icon mb-4">🗄️</div>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Databases</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">MySQL</span>
+                        <span class="skill-badge">MongoDB</span>
+                        <span class="skill-badge">Firebase</span>
+                    </div>
+                </div>
+
+                <div class="skill-card glass-card p-6">
+                    <div class="skill-icon mb-4">🤖</div>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Machine Learning</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">EDA</span>
+                        <span class="skill-badge">Regression</span>
+                        <span class="skill-badge">Classification</span>
+                        <span class="skill-badge">Clustering</span>
+                        <span class="skill-badge">Model Evaluation</span>
+                    </div>
+                </div>
+
+                <!-- Deep Learning & CV -->
+                <div class="skill-card glass-card p-6">
+                    <div class="skill-icon mb-4">👁️</div>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Deep Learning & CV</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">YOLOv8</span>
+                        <span class="skill-badge">DeepLabV3+</span>
+                        <span class="skill-badge">OpenCV</span>
+                        <span class="skill-badge">BoT-SORT</span>
+                        <span class="skill-badge">CNNs</span>
+                    </div>
+                </div>
+
+                <!-- Tools & Frameworks -->
+                <div class="skill-card glass-card p-6">
+                    <div class="skill-icon mb-4">🛠️</div>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Tools & Frameworks</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Git</span>
+                        <span class="skill-badge">GitHub</span>
+                        <span class="skill-badge">NumPy</span>
+                        <span class="skill-badge">Pandas</span>
+                        <span class="skill-badge">OpenCV</span>
+                        <span class="skill-badge">Jupyter</span>
+                    </div>
+                </div>
+
+                <!-- DSA & OOP -->
+                <div class="skill-card glass-card p-6">
+                    <div class="skill-icon mb-4">🧩</div>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">DSA & OOP</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">Arrays</span>
+                        <span class="skill-badge">Linked Lists</span>
+                        <span class="skill-badge">Trees</span>
+                        <span class="skill-badge">Graphs</span>
+                        <span class="skill-badge">OOP Principles</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding relative">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project 1: Satellite Land Segmentation -->
+                <div class="project-card glass-card p-6 cursor-pointer" data-project="1">
+                    <div class="project-image gradient-bg mb-4 flex items-center justify-center">
+                        <svg class="w-24 h-24 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Satellite Ground Prediction & Land Segmentation
+                    </h3>
+                    <p class="text-gray-300 mb-4">Built semantic segmentation model for land-cover classification using
+                        DeepLabV3+ and EfficientNet-B3 backbone with GPU training.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">PyTorch</span>
+                        <span class="tech-badge">DeepLabV3+</span>
+                        <span class="tech-badge">EfficientNet-B3</span>
+                    </div>
+                    <div class="project-stats mb-4">
+                        <div class="stat">
+                            <span class="stat-value">84.66%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">0.582</span>
+                            <span class="stat-label">mIoU</span>
+                        </div>
+                    </div>
+                    <button class="project-btn magnetic-btn">
+                        <span>View Details</span>
+                    </button>
+                </div>
+
+                <!-- Project 2: Real-Time Multi-Object Tracking -->
+                <div class="project-card glass-card p-6 cursor-pointer" data-project="2">
+                    <div class="project-image gradient-bg mb-4 flex items-center justify-center">
+                        <svg class="w-24 h-24 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Real-Time Multi-Object Tracking</h3>
+                    <p class="text-gray-300 mb-4">Implemented pedestrian tracking on MOT datasets using YOLOv8 for
+                        detection and BoT-SORT algorithm for robust tracking.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tech-badge">YOLOv8</span>
+                        <span class="tech-badge">BoT-SORT</span>
+                        <span class="tech-badge">OpenCV</span>
+                    </div>
+                    <div class="project-stats mb-4">
+                        <div class="stat">
+                            <span class="stat-value">55.6%</span>
+                            <span class="stat-label">MOTA</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">30 FPS</span>
+                            <span class="stat-label">Performance</span>
+                        </div>
+                    </div>
+                    <button class="project-btn magnetic-btn">
+                        <span>View Details</span>
+                    </button>
+                </div>
+
+                <!-- Project 3: E-Commerce Website -->
+                <div class="project-card glass-card p-6 cursor-pointer" data-project="3">
+                    <div class="project-image gradient-bg mb-4 flex items-center justify-center">
+                        <svg class="w-24 h-24 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">SugamProducts — E-Commerce Website</h3>
+                    <p class="text-gray-300 mb-4">Built a client-based e-commerce platform with product and order
+                        management. Implemented backend logic for product listings and order tracking with modular
+                        components.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tech-badge">PHP</span>
+                        <span class="tech-badge">MySQL</span>
+                        <span class="tech-badge">HTML</span>
+                        <span class="tech-badge">CSS</span>
+                    </div>
+                    <div class="project-stats mb-4">
+                        <div class="stat">
+                            <span class="stat-value">Full-Stack</span>
+                            <span class="stat-label">Client-Based</span>
+                        </div>
+                    </div>
+                    <button class="project-btn magnetic-btn">
+                        <span>View Details</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-padding relative">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Experience & Certifications</h2>
+            <div class="timeline">
+
+                <!-- Internship -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card p-6">
+                        <div class="timeline-date">May 2025 - June 2025</div>
+                        <h3 class="text-2xl font-bold mb-2 gradient-text">Full-Stack Developer Intern</h3>
+                        <h4 class="text-xl text-cyan-400 mb-4">BrainyBeam InfoTech, Ahmedabad</h4>
+                        <p class="text-gray-300 mb-4">Developed responsive React-based MERN interfaces, integrated REST
+                            APIs, and collaborated in Agile teams using Git for version control.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-badge">React.js</span>
+                            <span class="skill-badge">MERN Stack</span>
+                            <span class="skill-badge">REST APIs</span>
+                            <span class="skill-badge">Git</span>
+                            <span class="skill-badge">Agile</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NPTEL Certification -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card p-6">
+                        <div class="timeline-date">NPTEL Certification</div>
+                        <h3 class="text-2xl font-bold mb-2 gradient-text">Data Structures and Algorithms using Java</h3>
+                        <h4 class="text-xl text-cyan-400 mb-4">NPTEL (Top 5% Rank)</h4>
+                        <p class="text-gray-300 mb-4">Completed comprehensive course on DSA with Java, achieving top 5%
+                            rank among all participants nationwide.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-badge">Data Structures</span>
+                            <span class="skill-badge">Algorithms</span>
+                            <span class="skill-badge">Java</span>
+                            <span class="skill-badge">Top 5%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IBM Certification -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card p-6">
+                        <div class="timeline-date">IBM Certifications</div>
+                        <h3 class="text-2xl font-bold mb-2 gradient-text">Machine Learning Specialization</h3>
+                        <h4 class="text-xl text-cyan-400 mb-4">IBM Skills Network</h4>
+                        <p class="text-gray-300 mb-4">Completed comprehensive ML specialization covering EDA, Supervised
+                            Learning (Regression & Classification), Unsupervised Learning, Deep Learning, and
+                            Reinforcement Learning.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-badge">EDA</span>
+                            <span class="skill-badge">Regression</span>
+                            <span class="skill-badge">Classification</span>
+                            <span class="skill-badge">Clustering</span>
+                            <span class="skill-badge">Deep Learning</span>
+                            <span class="skill-badge">Reinforcement Learning</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section-padding relative">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Achievements & Extracurricular</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="achievement-card glass-card p-8 text-center">
+                    <div class="achievement-icon mb-4">🏆</div>
+                    <div class="counter text-5xl font-bold gradient-text mb-2" data-target="1">0</div>
+                    <h3 class="text-xl font-semibold">National Tournament</h3>
+                    <p class="text-gray-400 mt-2">All India University West Zone 2025</p>
+                </div>
+
+                <div class="achievement-card glass-card p-8 text-center">
+                    <div class="achievement-icon mb-4">🥈</div>
+                    <div class="counter text-5xl font-bold gradient-text mb-2" data-target="1">0</div>
+                    <h3 class="text-xl font-semibold">Runner-Up</h3>
+                    <p class="text-gray-400 mt-2">Khel Mahakumbh - Women's Doubles</p>
+                </div>
+
+                <div class="achievement-card glass-card p-8 text-center">
+                    <div class="achievement-icon mb-4">🎓</div>
+                    <div class="counter text-5xl font-bold gradient-text mb-2" data-target="6">0</div>
+                    <h3 class="text-xl font-semibold">Certifications</h3>
+                    <p class="text-gray-400 mt-2">NPTEL (Top 5%) & IBM ML</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Download Section -->
+    <section id="resume" class="section-padding relative">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Download Resume</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="glass-card p-8 md:p-12 text-center">
+                    <div class="mb-8">
+                        <div
+                            class="inline-block p-6 bg-gradient-to-br from-cyan-500/20 to-violet-500/20 rounded-full mb-6">
+                            <span class="text-6xl">📄</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-4 gradient-text font-outfit">Get My Complete Resume</h3>
+                        <p class="text-lg text-gray-300 mb-6 font-inter">
+                            Download my detailed resume to learn more about my education, projects, experience, and
+                            achievements.
+                        </p>
+                    </div>
+
+                    <!-- Resume Highlights -->
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="glass-card p-4">
+                            <div class="text-3xl mb-2">🎓</div>
+                            <div class="text-2xl font-bold gradient-text">9.01/10</div>
+                            <div class="text-sm text-gray-400">GPA @ CHARUSAT</div>
+                        </div>
+                        <div class="glass-card p-4">
+                            <div class="text-3xl mb-2">💼</div>
+                            <div class="text-2xl font-bold gradient-text">MERN Stack</div>
+                            <div class="text-sm text-gray-400">Intern @ BrainyBeam</div>
+                        </div>
+                        <div class="glass-card p-4">
+                            <div class="text-3xl mb-2">🏆</div>
+                            <div class="text-2xl font-bold gradient-text">Top 5%</div>
+                            <div class="text-sm text-gray-400">NPTEL DSA Rank</div>
+                        </div>
+                    </div>
+
+                    <!-- Download Button -->
+                    <button id="download-resume-btn" class="magnetic-btn primary-btn text-xl px-12 py-4">
+                        <span>📥 Download Resume (PDF)</span>
+                        <div class="btn-glow"></div>
+                    </button>
+
+                    <p class="text-sm text-gray-400 mt-6">
+                        Last updated: February 2026 | File size: ~200 KB
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding relative">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Main Email Display -->
+                <div class="glass-card p-12 mb-8">
+                    <div class="mb-6">
+                        <svg class="w-20 h-20 mx-auto text-cyan-400 mb-4" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <h3 class="text-2xl font-bold mb-2 text-gray-300">Let's Connect!</h3>
+                        <p class="text-gray-400">Feel free to reach out for opportunities, collaborations, or just to
+                            say hi!</p>
+                    </div>
+
+                    <!-- Email Address Display -->
+                    <div class="bg-black/30 rounded-xl p-6 mb-6 border border-cyan-500/30">
+                        <div class="flex items-center justify-center gap-4 flex-wrap">
+                            <span class="text-3xl md:text-4xl font-bold gradient-text break-all">
+                                riyajagani135@gmail.com
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <button id="copy-email-btn" class="magnetic-btn secondary-btn w-full sm:w-auto">
+                            <span>📋 Copy Email</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+
+                    <p class="text-sm text-gray-400 mt-6">
+                        Response time: Usually within 24 hours
+                    </p>
+                </div>
+
+                <!-- Alternative Contact Methods -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <a href="https://www.linkedin.com/in/riya-jagani-6834b430a" target="_blank"
+                        class="glass-card p-6 hover:border-cyan-500/50 transition-all duration-300 group">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-cyan-400 group-hover:scale-110 transition-transform"
+                            fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                        </svg>
+                        <h4 class="font-bold text-lg mb-1">LinkedIn</h4>
+                        <p class="text-sm text-gray-400">Connect professionally</p>
+                    </a>
+
+                    <a href="https://github.com/riyajagani" target="_blank"
+                        class="glass-card p-6 hover:border-cyan-500/50 transition-all duration-300 group">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-cyan-400 group-hover:scale-110 transition-transform"
+                            fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                        <h4 class="font-bold text-lg mb-1">GitHub</h4>
+                        <p class="text-sm text-gray-400">View my code</p>
+                    </a>
+
+                    <a href="resume.pdf" download="Riya_Jagani_Resume.pdf"
+                        class="glass-card p-6 hover:border-cyan-500/50 transition-all duration-300 group">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-cyan-400 group-hover:scale-110 transition-transform"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <h4 class="font-bold text-lg mb-1">Resume</h4>
+                        <p class="text-sm text-gray-400">Download PDF</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-cyan-500/20">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <p class="text-gray-400">&copy; 2026 Riya Jagani. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <button class="modal-close">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
