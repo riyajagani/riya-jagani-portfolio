@@ -129,7 +129,7 @@ portfolio-website/
    copy .env.example .env
    
    # Edit .env and add your MongoDB URI
-   # MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/portfolio
+   
    ```
 
 4. **Start the server**
