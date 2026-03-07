@@ -36,8 +36,8 @@
     --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.2);
     
     /* Transitions */
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-smooth: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1), filter 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
 /* ===== GLOBAL RESET & BASE STYLES ===== */
@@ -47,9 +47,7 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+
 
 body {
     font-family: var(--font-primary);
@@ -81,7 +79,7 @@ body::before {
     position: fixed;
     pointer-events: none;
     z-index: 9999;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: opacity 0.2s ease;
     opacity: 0;
 }
 
@@ -93,7 +91,7 @@ body::before {
     position: fixed;
     pointer-events: none;
     z-index: 9998;
-    transition: transform 0.3s ease;
+    transition: opacity 0.3s ease;
     opacity: 0;
 }
 
@@ -247,19 +245,19 @@ body::before {
 
 /* ===== GLASS CARDS ===== */
 .glass-card {
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: var(--blur-glass);
+    background: rgba(30, 30, 30, 0.4);
+    backdrop-filter: blur(4px);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     box-shadow: var(--shadow-card);
     transition: var(--transition-smooth);
+    will-change: transform, opacity;
 }
 
 .glass-card:hover {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(40, 40, 40, 0.6);
     border-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
 /* ===== THREE.JS BACKGROUND ===== */
@@ -425,7 +423,8 @@ body::before {
 }
 
 .skill-card:hover {
-    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(0, 217, 255, 0.4);
+    box-shadow: 0 8px 24px rgba(0, 217, 255, 0.1);
 }
 
 .skill-icon {
@@ -456,6 +455,7 @@ body::before {
     cursor: pointer;
     position: relative;
     overflow: hidden;
+    will-change: transform;
 }
 
 .project-card::before {
@@ -486,7 +486,8 @@ body::before {
 }
 
 .project-card:hover {
-    transform: translateY(-15px) rotateX(5deg);
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 12px 30px rgba(139, 92, 246, 0.15);
 }
 
 .project-image {
@@ -614,7 +615,8 @@ body::before {
 }
 
 .achievement-card:hover {
-    transform: translateY(-10px) scale(1.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.1);
 }
 
 .achievement-icon {

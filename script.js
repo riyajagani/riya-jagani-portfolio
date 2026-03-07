@@ -67,12 +67,7 @@ const lenis = new Lenis({
     wheelMultiplier: 1,
 });
 
-function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-}
-
-requestAnimationFrame(raf);
+// lenis controlled by gsap.ticker
 
 // Sync Lenis with GSAP ScrollTrigger
 lenis.on('scroll', ScrollTrigger.update);
@@ -139,21 +134,23 @@ document.querySelectorAll('.magnetic-btn').forEach(btn => {
 });
 
 // ===== SCROLL PROGRESS =====
-window.addEventListener('scroll', () => {
-    const scrollProgress = document.getElementById('scroll-progress');
-    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrolled = (window.scrollY / scrollHeight) * 100;
-    scrollProgress.style.width = scrolled + '%';
+gsap.to('#scroll-progress', {
+    width: '100%',
+    ease: 'none',
+    scrollTrigger: {
+        trigger: document.body,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0
+    }
 });
 
 // ===== NAVBAR SCROLL EFFECT =====
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
+ScrollTrigger.create({
+    trigger: document.body,
+    start: '100px top',
+    onEnter: () => document.getElementById('navbar').classList.add('scrolled'),
+    onLeaveBack: () => document.getElementById('navbar').classList.remove('scrolled')
 });
 
 // ===== ROTATING TEXT ANIMATION =====
@@ -216,7 +213,13 @@ function createFloatingPaths(position, containerId) {
             strokeDashoffset: "+=-1", 
             duration: duration,
             repeat: -1,
-            ease: "none"
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#home",
+                start: "top bottom",
+                end: "bottom top",
+                toggleActions: "play pause resume pause"
+            }
         });
         
         gsap.to(path, {
@@ -224,7 +227,13 @@ function createFloatingPaths(position, containerId) {
             duration: duration / 2,
             yoyo: true,
             repeat: -1,
-            ease: "sine.inOut"
+            ease: "sine.inOut",
+            scrollTrigger: {
+                trigger: "#home",
+                start: "top bottom",
+                end: "bottom top",
+                toggleActions: "play pause resume pause"
+            }
         });
     }
     
@@ -569,15 +578,7 @@ if (downloadResumeBtnSection) {
 }
 
 
-// ===== PARALLAX EFFECT ON SCROLL =====
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-
-    document.querySelectorAll('.floating-element').forEach((el, index) => {
-        const speed = 0.5 + (index * 0.1);
-        el.style.transform = `translateY(${scrolled * speed}px)`;
-    });
-});
+// ===== PARALLAX EFFECT ON SCROLL (REMOVED: floating-element doesn't exist) =====
 
 // ===== FORM INPUT ANIMATIONS =====
 document.querySelectorAll('.form-input').forEach(input => {
