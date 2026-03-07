@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -37,14 +37,14 @@
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 
 <body class="bg-black text-white overflow-x-hidden">
 
     <!-- Scroll Progress Indicator -->
     <div id="scroll-progress"
-        class="fixed top-0 left-0 h-1 bg-gradient-to-r from-cyan-500 via-violet-500 to-blue-500 z-50 transition-all duration-300">
+        class="fixed top-0 left-0 h-1 bg-gradient-to-r from-neutral-800 to-neutral-400 dark:from-neutral-200 dark:to-neutral-600 z-50 transition-all duration-300">
     </div>
 
     <!-- Custom Cursor -->
@@ -70,7 +70,7 @@
             <!-- Social Links in Header -->
             <div class="flex items-center space-x-4">
                 <a href="https://github.com/riyajagani" target="_blank"
-                    class="text-gray-300 hover:text-cyan-400 transition-colors duration-300" title="GitHub"
+                    class="text-gray-300 hover:text-neutral-800 dark:hover:text-white transition-colors duration-300" title="GitHub"
                     aria-label="GitHub">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path
@@ -78,7 +78,7 @@
                     </svg>
                 </a>
                 <a href="https://www.linkedin.com/in/riya-jagani-6834b430a" target="_blank"
-                    class="text-gray-300 hover:text-cyan-400 transition-colors duration-300" title="LinkedIn"
+                    class="text-gray-300 hover:text-neutral-800 dark:hover:text-white transition-colors duration-300" title="LinkedIn"
                     aria-label="LinkedIn">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path
@@ -95,44 +95,44 @@
         </div>
     </nav>
 
-    <!-- Three.js Background Container -->
-    <div id="three-container"></div>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero-section min-h-screen flex items-center justify-center relative overflow-hidden">
-        <div class="container mx-auto px-6 text-center z-10">
-            <div class="hero-content">
-                <h1 class="hero-title text-7xl md:text-9xl font-black font-outfit mb-6">
-                    Hi, I'm <span class="gradient-text">Riya Jagani</span>
+    <!-- Hero Section (Background Paths Design) -->
+    <section id="home" class="hero-section relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-white dark:bg-neutral-950 transition-colors duration-500">
+        <!-- Background Paths Containers -->
+        <div class="absolute inset-0 z-0">
+            <div id="floating-paths-1" class="absolute inset-0 pointer-events-none"></div>
+            <div id="floating-paths-2" class="absolute inset-0 pointer-events-none"></div>
+        </div>
+        
+        <div class="relative z-10 container mx-auto px-4 md:px-6 text-center">
+            <div class="hero-content max-w-4xl mx-auto" id="hero-animated-content" style="opacity: 0;">
+                <h1 class="text-5xl sm:text-7xl md:text-8xl font-bold mb-8 tracking-tighter" id="hero-title-words">
+                    <!-- Automatically populated by JS with letter animations -->
                 </h1>
-                <div class="hero-subtitle text-2xl md:text-4xl font-inter font-light mb-12 h-16">
+                
+                <div class="hero-subtitle text-2xl md:text-4xl font-inter font-light mb-12 h-16 text-neutral-800 dark:text-neutral-200">
                     <span id="rotating-text"></span>
                 </div>
-                <div class="flex flex-wrap justify-center gap-6 cta-buttons">
-                    <a href="#projects" class="magnetic-btn primary-btn">
-                        <span>View Projects</span>
-                        <div class="btn-glow"></div>
-                    </a>
-                    <a href="#" class="magnetic-btn secondary-btn" id="download-resume">
-                        <span>Download Resume</span>
-                        <div class="btn-glow"></div>
-                    </a>
-                    <a href="#contact" class="magnetic-btn tertiary-btn">
-                        <span>Contact Me</span>
-                        <div class="btn-glow"></div>
-                    </a>
+
+                <div class="flex flex-wrap justify-center gap-6 cta-buttons mt-8">
+                    <div class="inline-block group relative bg-gradient-to-b from-black/10 to-white/10 dark:from-white/10 dark:to-black/10 p-px rounded-2xl backdrop-blur-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <a href="#projects" class="inline-flex items-center rounded-[1.15rem] px-8 py-4 text-lg font-semibold backdrop-blur-md bg-white/95 hover:bg-white/100 dark:bg-black/95 dark:hover:bg-black/100 text-black dark:text-white transition-all duration-300 group-hover:-translate-y-0.5 border border-black/10 dark:border-white/10 hover:shadow-md dark:hover:shadow-neutral-800/50">
+                            <span class="opacity-90 group-hover:opacity-100 transition-opacity">Discover Excellence</span>
+                            <span class="ml-3 opacity-70 group-hover:opacity-100 group-hover:translate-x-1.5 transition-all duration-300">→</span>
+                        </a>
+                    </div>
+                    
+                    <div class="inline-block group relative bg-gradient-to-b from-black/10 to-white/10 dark:from-white/10 dark:to-black/10 p-px rounded-2xl backdrop-blur-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <a href="#" id="download-resume-hero" class="inline-flex items-center rounded-[1.15rem] px-8 py-4 text-lg font-semibold backdrop-blur-md bg-white/95 hover:bg-white/100 dark:bg-black/95 dark:hover:bg-black/100 text-black dark:text-white transition-all duration-300 group-hover:-translate-y-0.5 border border-black/10 dark:border-white/10 hover:shadow-md dark:hover:shadow-neutral-800/50" onclick="document.getElementById('download-resume-btn').click(); return false;">
+                            <span class="opacity-90 group-hover:opacity-100 transition-opacity">Download Resume</span>
+                        </a>
+                    </div>
                 </div>
             </div>
-
-            <!-- Floating Elements -->
-            <div class="floating-element" style="top: 20%; left: 10%;"></div>
-            <div class="floating-element" style="top: 60%; right: 15%;"></div>
-            <div class="floating-element" style="bottom: 20%; left: 20%;"></div>
         </div>
 
         <!-- Scroll Indicator -->
-        <div class="scroll-indicator">
-            <div class="scroll-arrow"></div>
+        <div class="scroll-indicator z-10">
+            <div class="scroll-arrow bg-transparent border-black dark:border-white"></div>
         </div>
     </section>
 
@@ -150,16 +150,19 @@
                             passionate about pushing the boundaries of Machine Learning and Full-Stack Development.
                         </p>
                         <p class="text-lg text-gray-300 mb-4 font-inter leading-relaxed">
-                            My journey spans from building semantic segmentation models achieving 84.66% accuracy to
-                            developing real-time multi-object tracking systems running at 30 FPS. I've gained hands-on
-                            industry experience as a Full-Stack Developer Intern at BrainyBeam InfoTech, where I worked
-                            with the MERN stack and Agile methodologies.
+                            My journey spans from building cutting-edge LEUKOSCAN AI-Based Leukemia Detection Systems using the PERN Stack,
+                            to developing robust real-time multi-object tracking architectures. I've gained hands-on
+                            industry experience as a Full-Stack Developer Intern at BrainyBeam InfoTech, building responsive
+                            MERN UIs and integrating REST APIs.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-4 font-inter leading-relaxed">
+                            Beyond coding, I proudly captained the Girls Badminton Team representing CHARUSAT at the All India 
+                            University West Zone tournament and secured Runner-up in Khel Mahakumbh ’25.
                         </p>
                         <p class="text-lg text-gray-300 font-inter leading-relaxed">
-                            Beyond coding, I represent CHARUSAT at national-level badminton tournaments. I'm ranked in
-                            the Top 5% for NPTEL's Data Structures course and have completed IBM's comprehensive Machine
-                            Learning specialization. I'm always eager to tackle challenging problems and build impactful
-                            solutions.
+                            I'm ranked in the Top 5% for NPTEL's Data Structures course and have completed IBM's comprehensive 
+                            Machine Learning specialization. I'm always eager to tackle complex real-world problems and build 
+                            high-impact solutions.
                         </p>
                     </div>
                 </div>
@@ -181,85 +184,82 @@
                         <span class="skill-badge">C/C++</span>
                         <span class="skill-badge">Python</span>
                         <span class="skill-badge">JavaScript</span>
+                        <span class="skill-badge">Dart</span>
                     </div>
                 </div>
 
-                <!-- Web & Backend -->
+                <!-- Web & App Development -->
                 <div class="skill-card glass-card p-6">
                     <div class="skill-icon mb-4">🌐</div>
-                    <h3 class="text-xl font-bold mb-4 gradient-text">Web & Backend</h3>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Web & App Development</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-badge">HTML/CSS</span>
                         <span class="skill-badge">React.js</span>
                         <span class="skill-badge">Node.js</span>
                         <span class="skill-badge">Express.js</span>
-                        <span class="skill-badge">PHP</span>
+                        <span class="skill-badge">Flutter</span>
+                        <span class="skill-badge">HTML/CSS</span>
+                        <span class="skill-badge">Tailwind CSS</span>
                         <span class="skill-badge">REST APIs</span>
                     </div>
                 </div>
 
-                <!-- Machine Learning -->
+                <!-- Databases -->
                 <div class="skill-card glass-card p-6">
                     <div class="skill-icon mb-4">🗄️</div>
                     <h3 class="text-xl font-bold mb-4 gradient-text">Databases</h3>
                     <div class="flex flex-wrap gap-2">
                         <span class="skill-badge">MySQL</span>
                         <span class="skill-badge">MongoDB</span>
+                        <span class="skill-badge">PostgreSQL</span>
                         <span class="skill-badge">Firebase</span>
                     </div>
                 </div>
 
+                <!-- Machine Learning & AI -->
                 <div class="skill-card glass-card p-6">
                     <div class="skill-icon mb-4">🤖</div>
-                    <h3 class="text-xl font-bold mb-4 gradient-text">Machine Learning</h3>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Machine Learning & AI</h3>
                     <div class="flex flex-wrap gap-2">
-                        <span class="skill-badge">EDA</span>
-                        <span class="skill-badge">Regression</span>
-                        <span class="skill-badge">Classification</span>
-                        <span class="skill-badge">Clustering</span>
-                        <span class="skill-badge">Model Evaluation</span>
-                    </div>
-                </div>
-
-                <!-- Deep Learning & CV -->
-                <div class="skill-card glass-card p-6">
-                    <div class="skill-icon mb-4">👁️</div>
-                    <h3 class="text-xl font-bold mb-4 gradient-text">Deep Learning & CV</h3>
-                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">PyTorch</span>
+                        <span class="skill-badge">TensorFlow</span>
+                        <span class="skill-badge">scikit-learn</span>
+                        <span class="skill-badge">XGBoost</span>
+                        <span class="skill-badge">CNNs</span>
                         <span class="skill-badge">YOLOv8</span>
                         <span class="skill-badge">DeepLabV3+</span>
                         <span class="skill-badge">OpenCV</span>
-                        <span class="skill-badge">BoT-SORT</span>
-                        <span class="skill-badge">CNNs</span>
+                        <span class="skill-badge">EDA</span>
+                        <span class="skill-badge">Feature Engineering</span>
+                    </div>
+                </div>
+
+                <!-- Core Concepts & Soft Skills -->
+                <div class="skill-card glass-card p-6">
+                    <div class="skill-icon mb-4">🧩</div>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Core & Soft Skills</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-badge">DSA</span>
+                        <span class="skill-badge">OOP</span>
+                        <span class="skill-badge">DBMS</span>
+                        <span class="skill-badge">OS</span>
+                        <span class="skill-badge">Leadership</span>
+                        <span class="skill-badge">Problem Solving</span>
                     </div>
                 </div>
 
                 <!-- Tools & Frameworks -->
                 <div class="skill-card glass-card p-6">
                     <div class="skill-icon mb-4">🛠️</div>
-                    <h3 class="text-xl font-bold mb-4 gradient-text">Tools & Frameworks</h3>
+                    <h3 class="text-xl font-bold mb-4 gradient-text">Tools</h3>
                     <div class="flex flex-wrap gap-2">
                         <span class="skill-badge">Git</span>
                         <span class="skill-badge">GitHub</span>
-                        <span class="skill-badge">NumPy</span>
-                        <span class="skill-badge">Pandas</span>
-                        <span class="skill-badge">OpenCV</span>
                         <span class="skill-badge">Jupyter</span>
+                        <span class="skill-badge">CUDA</span>
+                        <span class="skill-badge">Kaggle</span>
                     </div>
                 </div>
 
-                <!-- DSA & OOP -->
-                <div class="skill-card glass-card p-6">
-                    <div class="skill-icon mb-4">🧩</div>
-                    <h3 class="text-xl font-bold mb-4 gradient-text">DSA & OOP</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-badge">Arrays</span>
-                        <span class="skill-badge">Linked Lists</span>
-                        <span class="skill-badge">Trees</span>
-                        <span class="skill-badge">Graphs</span>
-                        <span class="skill-badge">OOP Principles</span>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -270,18 +270,48 @@
             <h2 class="section-title">Featured Projects</h2>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-                <!-- Project 1: Satellite Land Segmentation -->
+                <!-- Project 1: LeukoScan - AI Leukemia Detection -->
                 <div class="project-card glass-card p-6 cursor-pointer" data-project="1">
                     <div class="project-image gradient-bg mb-4 flex items-center justify-center">
-                        <svg class="w-24 h-24 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-24 h-24 text-neutral-800 dark:text-neutral-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <!-- Medical/AI Icon -->
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">LeukoScan — AI Leukemia Detection</h3>
+                    <p class="text-gray-300 mb-4">AI-powered leukemia classification system with confidence validation and outcome analytics.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="tech-badge">PERN Stack</span>
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">XGBoost</span>
+                        <span class="tech-badge">scikit-learn</span>
+                    </div>
+                    <div class="project-stats mb-4">
+                        <div class="stat">
+                            <span class="stat-value">AI</span>
+                            <span class="stat-label">System</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">Ongoing</span>
+                            <span class="stat-label">Status</span>
+                        </div>
+                    </div>
+                    <button class="project-btn magnetic-btn">
+                        <span>View Details</span>
+                    </button>
+                </div>
+
+                <!-- Project 2: Satellite Land Segmentation -->
+                <div class="project-card glass-card p-6 cursor-pointer" data-project="2">
+                    <div class="project-image gradient-bg mb-4 flex items-center justify-center">
+                        <svg class="w-24 h-24 text-neutral-800 dark:text-neutral-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                 d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    <h3 class="text-2xl font-bold mb-2 gradient-text">Satellite Ground Prediction & Land Segmentation
-                    </h3>
-                    <p class="text-gray-300 mb-4">Built semantic segmentation model for land-cover classification using
-                        DeepLabV3+ and EfficientNet-B3 backbone with GPU training.</p>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Satellite Ground Prediction & Land Segmentation</h3>
+                    <p class="text-gray-300 mb-4">Built semantic segmentation model for land-cover classification using DeepLabV3+ and EfficientNet-B3 backbone.</p>
                     <div class="flex flex-wrap gap-2 mb-4">
                         <span class="tech-badge">Python</span>
                         <span class="tech-badge">PyTorch</span>
@@ -303,17 +333,16 @@
                     </button>
                 </div>
 
-                <!-- Project 2: Real-Time Multi-Object Tracking -->
-                <div class="project-card glass-card p-6 cursor-pointer" data-project="2">
+                <!-- Project 3: Real-Time Multi-Object Tracking -->
+                <div class="project-card glass-card p-6 cursor-pointer" data-project="3">
                     <div class="project-image gradient-bg mb-4 flex items-center justify-center">
-                        <svg class="w-24 h-24 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-24 h-24 text-neutral-800 dark:text-neutral-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                 d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
                     </div>
                     <h3 class="text-2xl font-bold mb-2 gradient-text">Real-Time Multi-Object Tracking</h3>
-                    <p class="text-gray-300 mb-4">Implemented pedestrian tracking on MOT datasets using YOLOv8 for
-                        detection and BoT-SORT algorithm for robust tracking.</p>
+                    <p class="text-gray-300 mb-4">Implemented pedestrian tracking on MOT datasets using YOLOv8 for detection and BoT-SORT algorithm.</p>
                     <div class="flex flex-wrap gap-2 mb-4">
                         <span class="tech-badge">YOLOv8</span>
                         <span class="tech-badge">BoT-SORT</span>
@@ -327,35 +356,6 @@
                         <div class="stat">
                             <span class="stat-value">30 FPS</span>
                             <span class="stat-label">Performance</span>
-                        </div>
-                    </div>
-                    <button class="project-btn magnetic-btn">
-                        <span>View Details</span>
-                    </button>
-                </div>
-
-                <!-- Project 3: E-Commerce Website -->
-                <div class="project-card glass-card p-6 cursor-pointer" data-project="3">
-                    <div class="project-image gradient-bg mb-4 flex items-center justify-center">
-                        <svg class="w-24 h-24 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2 gradient-text">SugamProducts — E-Commerce Website</h3>
-                    <p class="text-gray-300 mb-4">Built a client-based e-commerce platform with product and order
-                        management. Implemented backend logic for product listings and order tracking with modular
-                        components.</p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="tech-badge">PHP</span>
-                        <span class="tech-badge">MySQL</span>
-                        <span class="tech-badge">HTML</span>
-                        <span class="tech-badge">CSS</span>
-                    </div>
-                    <div class="project-stats mb-4">
-                        <div class="stat">
-                            <span class="stat-value">Full-Stack</span>
-                            <span class="stat-label">Client-Based</span>
                         </div>
                     </div>
                     <button class="project-btn magnetic-btn">
@@ -379,12 +379,11 @@
                     <div class="timeline-content glass-card p-6">
                         <div class="timeline-date">May 2025 - June 2025</div>
                         <h3 class="text-2xl font-bold mb-2 gradient-text">Full-Stack Developer Intern</h3>
-                        <h4 class="text-xl text-cyan-400 mb-4">BrainyBeam InfoTech, Ahmedabad</h4>
-                        <p class="text-gray-300 mb-4">Developed responsive React-based MERN interfaces, integrated REST
-                            APIs, and collaborated in Agile teams using Git for version control.</p>
+                        <h4 class="text-xl text-neutral-600 dark:text-neutral-400 mb-4">BrainyBeam InfoTech, Ahmedabad</h4>
+                        <p class="text-gray-300 mb-4">Built responsive MERN UIs, integrated REST APIs, and collaborated in Agile using Git.</p>
                         <div class="flex flex-wrap gap-2">
                             <span class="skill-badge">React.js</span>
-                            <span class="skill-badge">MERN Stack</span>
+                            <span class="skill-badge">Node.js</span>
                             <span class="skill-badge">REST APIs</span>
                             <span class="skill-badge">Git</span>
                             <span class="skill-badge">Agile</span>
@@ -392,41 +391,51 @@
                     </div>
                 </div>
 
-                <!-- NPTEL Certification -->
+                <!-- ML Certifications -->
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content glass-card p-6">
-                        <div class="timeline-date">NPTEL Certification</div>
-                        <h3 class="text-2xl font-bold mb-2 gradient-text">Data Structures and Algorithms using Java</h3>
-                        <h4 class="text-xl text-cyan-400 mb-4">NPTEL (Top 5% Rank)</h4>
-                        <p class="text-gray-300 mb-4">Completed comprehensive course on DSA with Java, achieving top 5%
-                            rank among all participants nationwide.</p>
+                        <div class="timeline-date">Professional Certifications</div>
+                        <h3 class="text-2xl font-bold mb-2 gradient-text">Machine Learning & AI</h3>
+                        <h4 class="text-xl text-neutral-600 dark:text-neutral-400 mb-4">IBM & AWS</h4>
+                        <p class="text-gray-300 mb-4">Completed comprehensive ML specialization and AI fundamentals covering deep learning, EDA, regression, classification, and reinforcement learning.</p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="skill-badge">Data Structures</span>
-                            <span class="skill-badge">Algorithms</span>
-                            <span class="skill-badge">Java</span>
-                            <span class="skill-badge">Top 5%</span>
+                            <span class="skill-badge">scikit-learn</span>
+                            <span class="skill-badge">Deep Learning</span>
+                            <span class="skill-badge">AWS AI</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- IBM Certification -->
+                <!-- DSA & App Dev Certifications -->
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content glass-card p-6">
-                        <div class="timeline-date">IBM Certifications</div>
-                        <h3 class="text-2xl font-bold mb-2 gradient-text">Machine Learning Specialization</h3>
-                        <h4 class="text-xl text-cyan-400 mb-4">IBM Skills Network</h4>
-                        <p class="text-gray-300 mb-4">Completed comprehensive ML specialization covering EDA, Supervised
-                            Learning (Regression & Classification), Unsupervised Learning, Deep Learning, and
-                            Reinforcement Learning.</p>
+                        <div class="timeline-date">Professional Certifications</div>
+                        <h3 class="text-2xl font-bold mb-2 gradient-text">DSA & Cross-Platform Apps</h3>
+                        <h4 class="text-xl text-neutral-600 dark:text-neutral-400 mb-4">NPTEL & IBM</h4>
+                        <p class="text-gray-300 mb-4">Ranked in the top 5% nationally for Data Structures and Algorithms using Java, and developed mobile applications using Flutter and Dart.</p>
                         <div class="flex flex-wrap gap-2">
-                            <span class="skill-badge">EDA</span>
-                            <span class="skill-badge">Regression</span>
-                            <span class="skill-badge">Classification</span>
-                            <span class="skill-badge">Clustering</span>
-                            <span class="skill-badge">Deep Learning</span>
-                            <span class="skill-badge">Reinforcement Learning</span>
+                            <span class="skill-badge">Java</span>
+                            <span class="skill-badge">Data Structures</span>
+                            <span class="skill-badge">Flutter</span>
+                            <span class="skill-badge">Dart</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Athletics & Leadership -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card p-6">
+                        <div class="timeline-date">2025 - 2026</div>
+                        <h3 class="text-2xl font-bold mb-2 gradient-text">Leadership & Athletics</h3>
+                        <h4 class="text-xl text-neutral-600 dark:text-neutral-400 mb-4">CHARUSAT University</h4>
+                        <p class="text-gray-300 mb-4">Captained the Girls Badminton Team at the AIU West Zone tournament and coordinated Spoural inter-college event for 150+ participants.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-badge">Leadership</span>
+                            <span class="skill-badge">Event Management</span>
+                            <span class="skill-badge">Teamwork</span>
                         </div>
                     </div>
                 </div>
@@ -442,24 +451,24 @@
             <div class="grid md:grid-cols-3 gap-8">
 
                 <div class="achievement-card glass-card p-8 text-center">
-                    <div class="achievement-icon mb-4">🏆</div>
+                    <div class="achievement-icon mb-4">🥇</div>
                     <div class="counter text-5xl font-bold gradient-text mb-2" data-target="1">0</div>
-                    <h3 class="text-xl font-semibold">National Tournament</h3>
-                    <p class="text-gray-400 mt-2">All India University West Zone 2025</p>
+                    <h3 class="text-xl font-semibold">Gold Medalist</h3>
+                    <p class="text-gray-400 mt-2">Spoural'25 (University-Level Badminton Tournament)</p>
                 </div>
 
                 <div class="achievement-card glass-card p-8 text-center">
                     <div class="achievement-icon mb-4">🥈</div>
                     <div class="counter text-5xl font-bold gradient-text mb-2" data-target="1">0</div>
                     <h3 class="text-xl font-semibold">Runner-Up</h3>
-                    <p class="text-gray-400 mt-2">Khel Mahakumbh - Women's Doubles</p>
+                    <p class="text-gray-400 mt-2">Khel Mahakumbh'25 - Anand District Women's Doubles</p>
                 </div>
 
                 <div class="achievement-card glass-card p-8 text-center">
-                    <div class="achievement-icon mb-4">🎓</div>
-                    <div class="counter text-5xl font-bold gradient-text mb-2" data-target="6">0</div>
-                    <h3 class="text-xl font-semibold">Certifications</h3>
-                    <p class="text-gray-400 mt-2">NPTEL (Top 5%) & IBM ML</p>
+                    <div class="achievement-icon mb-4">🏆</div>
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2 mt-4">Top 5%</div>
+                    <h3 class="text-xl font-semibold mt-4">Data Structures & Algorithms</h3>
+                    <p class="text-gray-400 mt-2">Placed in Top 5% nationwide in NPTEL using Java</p>
                 </div>
 
             </div>
@@ -474,7 +483,7 @@
                 <div class="glass-card p-8 md:p-12 text-center">
                     <div class="mb-8">
                         <div
-                            class="inline-block p-6 bg-gradient-to-br from-cyan-500/20 to-violet-500/20 rounded-full mb-6">
+                            class="inline-block p-6 bg-gradient-to-br from-neutral-500/10 to-neutral-800/10 dark:from-neutral-200/10 dark:to-neutral-500/10 rounded-full mb-6">
                             <span class="text-6xl">📄</span>
                         </div>
                         <h3 class="text-3xl font-bold mb-4 gradient-text font-outfit">Get My Complete Resume</h3>
@@ -525,7 +534,7 @@
                 <!-- Main Email Display -->
                 <div class="glass-card p-12 mb-8">
                     <div class="mb-6">
-                        <svg class="w-20 h-20 mx-auto text-cyan-400 mb-4" fill="none" stroke="currentColor"
+                        <svg class="w-20 h-20 mx-auto text-neutral-800 dark:text-neutral-200 mb-4" fill="none" stroke="currentColor"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -536,7 +545,7 @@
                     </div>
 
                     <!-- Email Address Display -->
-                    <div class="bg-black/30 rounded-xl p-6 mb-6 border border-cyan-500/30">
+                    <div class="bg-black/5 dark:bg-black/30 rounded-xl p-6 mb-6 border border-neutral-500/20">
                         <div class="flex items-center justify-center gap-4 flex-wrap">
                             <span class="text-3xl md:text-4xl font-bold gradient-text break-all">
                                 riyajagani135@gmail.com
@@ -560,8 +569,8 @@
                 <!-- Alternative Contact Methods -->
                 <div class="grid md:grid-cols-3 gap-6">
                     <a href="https://www.linkedin.com/in/riya-jagani-6834b430a" target="_blank"
-                        class="glass-card p-6 hover:border-cyan-500/50 transition-all duration-300 group">
-                        <svg class="w-12 h-12 mx-auto mb-3 text-cyan-400 group-hover:scale-110 transition-transform"
+                        class="glass-card p-6 hover:border-neutral-500/50 dark:hover:border-neutral-400/50 transition-all duration-300 group">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-neutral-800 dark:text-neutral-200 group-hover:scale-110 transition-transform"
                             fill="currentColor" viewBox="0 0 24 24">
                             <path
                                 d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -571,8 +580,8 @@
                     </a>
 
                     <a href="https://github.com/riyajagani" target="_blank"
-                        class="glass-card p-6 hover:border-cyan-500/50 transition-all duration-300 group">
-                        <svg class="w-12 h-12 mx-auto mb-3 text-cyan-400 group-hover:scale-110 transition-transform"
+                        class="glass-card p-6 hover:border-neutral-500/50 dark:hover:border-neutral-400/50 transition-all duration-300 group">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-neutral-800 dark:text-neutral-200 group-hover:scale-110 transition-transform"
                             fill="currentColor" viewBox="0 0 24 24">
                             <path
                                 d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
@@ -582,8 +591,8 @@
                     </a>
 
                     <a href="resume.pdf" download="Riya_Jagani_Resume.pdf"
-                        class="glass-card p-6 hover:border-cyan-500/50 transition-all duration-300 group">
-                        <svg class="w-12 h-12 mx-auto mb-3 text-cyan-400 group-hover:scale-110 transition-transform"
+                        class="glass-card p-6 hover:border-neutral-500/50 dark:hover:border-neutral-400/50 transition-all duration-300 group">
+                        <svg class="w-12 h-12 mx-auto mb-3 text-neutral-800 dark:text-neutral-200 group-hover:scale-110 transition-transform"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -597,7 +606,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 border-t border-cyan-500/20">
+    <footer class="py-12 border-t border-neutral-500/20">
         <div class="container mx-auto px-6">
             <div class="text-center">
                 <p class="text-gray-400">&copy; 2026 Riya Jagani. All rights reserved.</p>
@@ -623,8 +632,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
 </body>
 
 </html>

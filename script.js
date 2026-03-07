@@ -11,49 +11,45 @@ const CONFIG = {
     LINKEDIN: 'https://www.linkedin.com/in/riya-jagani-6834b430a',
     GITHUB: 'https://github.com/riyajagani',
     rotatingTexts: [
-        'Computer Engineering Student',
-        'Full-Stack Developer',
-        'Machine Learning Engineer',
-        'Deep Learning Enthusiast',
-        'Competitive Badminton Player',
-        'Problem Solver'
+        'AI/ML Enthusiast',
+        'Full Stack Developer'
     ],
     projectData: {
         1: {
+            title: 'LeukoScan – AI-Based Leukemia Detection System',
+            description: 'AI-powered leukemia classification system with confidence validation and outcome analytics.',
+            tech: ['PERN Stack', 'Python', 'scikit-learn', 'XGBoost', 'Tailwind CSS', 'JWT'],
+            metrics: [
+                { label: 'Role', value: 'Full Stack AI' },
+                { label: 'Status', value: 'Ongoing' },
+                { label: 'Stack', value: 'PERN + Python' }
+            ],
+            outcome: 'Developed an accurate classification system with comprehensive confidence validation for medical analytics.',
+            github: 'https://github.com/riyajagani'
+        },
+        2: {
             title: 'Satellite Ground Prediction & Land Segmentation',
-            description: 'Built semantic segmentation model for land-cover classification using DeepLabV3+ architecture with EfficientNet-B3 backbone. Implemented data augmentation, custom loss functions, and GPU training for optimal performance.',
-            tech: ['Python', 'PyTorch', 'DeepLabV3+', 'EfficientNet-B3', 'Computer Vision', 'GPU Training'],
+            description: 'Built semantic segmentation model for land-cover classification using DeepLabV3+ architecture with EfficientNet-B3 backbone.',
+            tech: ['Python', 'PyTorch', 'DeepLabV3+', 'EfficientNet-B3', 'Computer Vision'],
             metrics: [
                 { label: 'Accuracy', value: '84.66%' },
                 { label: 'mIoU', value: '0.582' },
-                { label: 'Training', value: 'GPU-Accelerated' }
+                { label: 'Training', value: 'GPU' }
             ],
-            outcome: 'Successfully built a robust semantic segmentation model achieving 84.66% accuracy and 0.582 mIoU for multi-class land cover classification from satellite imagery.',
+            outcome: 'Achieved robust multi-class land cover classification from satellite imagery with high accuracy.',
             github: 'https://github.com/riyajagani/Satellite-Image-Segmentation'
         },
-        2: {
+        3: {
             title: 'Real-Time Multi-Object Tracking',
-            description: 'Implemented pedestrian tracking system on MOT datasets combining YOLOv8 for object detection and BoT-SORT algorithm for robust multi-object tracking. Optimized for real-time performance with advanced tracking features.',
-            tech: ['YOLOv8', 'BoT-SORT', 'OpenCV', 'Python', 'Deep Learning', 'Computer Vision'],
+            description: 'Implemented pedestrian tracking system on MOT datasets combining YOLOv8 for object detection and BoT-SORT algorithm for robust multi-object tracking.',
+            tech: ['YOLOv8', 'BoT-SORT', 'OpenCV'],
             metrics: [
                 { label: 'MOTA', value: '55.6%' },
                 { label: 'FPS', value: '30' },
-                { label: 'Dataset', value: 'MOT Challenge' }
+                { label: 'Dataset', value: 'MOT' }
             ],
-            outcome: 'Achieved 55.6% MOTA (Multiple Object Tracking Accuracy) at 30 FPS with robust tracking across occlusions and complex scenarios.',
+            outcome: 'Achieved 55.6% MOTA at 30 FPS with robust tracking across occlusions and complex scenarios.',
             github: 'https://github.com/riyajagani/Multi-Object-Tracking-in-MOT15-Using-YOLOv8x-with-Enhanced-ByteTrack-Integration-'
-        },
-        3: {
-            title: 'SugamProducts — E-Commerce Website',
-            description: 'Built a client-based e-commerce platform with comprehensive product and order management system. Implemented backend logic for product listings, order tracking, and designed modular, maintainable components for scalability.',
-            tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'Backend Development'],
-            metrics: [
-                { label: 'Type', value: 'Client-Based' },
-                { label: 'Features', value: 'Product & Order Mgmt' },
-                { label: 'Architecture', value: 'Modular Design' }
-            ],
-            outcome: 'Complete full-stack e-commerce solution with product catalog, order management, and modular backend architecture for easy maintenance and scalability.',
-            github: 'https://github.com/riyajagani/Sugam_Products'
         }
     }
 };
@@ -188,69 +184,56 @@ function rotateText() {
 rotateText();
 setInterval(rotateText, 3000);
 
-// ===== THREE.JS PARTICLE BACKGROUND =====
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-
-renderer.setSize(window.innerWidth, window.innerHeight);
-document.getElementById('three-container').appendChild(renderer.domElement);
-
-// Create particles
-const particlesGeometry = new THREE.BufferGeometry();
-const particlesCount = 1000;
-const posArray = new Float32Array(particlesCount * 3);
-
-for (let i = 0; i < particlesCount * 3; i++) {
-    posArray[i] = (Math.random() - 0.5) * 10;
+// ===== BACKGROUND PATHS ANIMATION =====
+function createFloatingPaths(position, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "w-full h-full text-slate-950 dark:text-white");
+    svg.setAttribute("viewBox", "0 0 696 316");
+    svg.setAttribute("fill", "none");
+    
+    for (let i = 0; i < 36; i++) {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const d = `M-${380 - i * 5 * position} -${189 + i * 6}C-${380 - i * 5 * position} -${189 + i * 6} -${312 - i * 5 * position} ${216 - i * 6} ${152 - i * 5 * position} ${343 - i * 6}C${616 - i * 5 * position} ${470 - i * 6} ${684 - i * 5 * position} ${875 - i * 6} ${684 - i * 5 * position} ${875 - i * 6}`;
+        
+        path.setAttribute("d", d);
+        path.setAttribute("stroke", "currentColor");
+        path.setAttribute("stroke-width", 0.5 + i * 0.03);
+        path.setAttribute("stroke-opacity", 0.1 + i * 0.03);
+        path.setAttribute("pathLength", "1");
+        
+        path.style.strokeDasharray = "1 1";
+        path.style.strokeDashoffset = "0.7"; 
+        path.style.opacity = "0.6";
+        
+        svg.appendChild(path);
+        
+        const duration = 20 + Math.random() * 10;
+        
+        gsap.to(path, {
+            strokeDashoffset: "+=-1", 
+            duration: duration,
+            repeat: -1,
+            ease: "none"
+        });
+        
+        gsap.to(path, {
+            opacity: 0.3,
+            duration: duration / 2,
+            yoyo: true,
+            repeat: -1,
+            ease: "sine.inOut"
+        });
+    }
+    
+    container.appendChild(svg);
 }
 
-particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-
-const particlesMaterial = new THREE.PointsMaterial({
-    size: 0.02,
-    color: 0x00d9ff,
-    transparent: true,
-    opacity: 0.6,
-    blending: THREE.AdditiveBlending
-});
-
-const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-scene.add(particlesMesh);
-
-camera.position.z = 3;
-
-// Mouse movement effect
-let mouseX = 0;
-let mouseY = 0;
-
-document.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-    mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-});
-
-// Animation loop
-function animateParticles() {
-    requestAnimationFrame(animateParticles);
-
-    particlesMesh.rotation.x += 0.0005;
-    particlesMesh.rotation.y += 0.0005;
-
-    // Mouse parallax
-    particlesMesh.rotation.x += mouseY * 0.00005;
-    particlesMesh.rotation.y += mouseX * 0.00005;
-
-    renderer.render(scene, camera);
-}
-
-animateParticles();
-
-// Resize handler
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-});
+// Initialize floating paths
+createFloatingPaths(1, "floating-paths-1");
+createFloatingPaths(-1, "floating-paths-2");
 
 // ===== SCROLL ANIMATIONS =====
 
@@ -475,6 +458,7 @@ themeToggle.addEventListener('click', () => {
 
     if (isDark) {
         // Dark mode (default) - Sleek midnight theme
+        document.documentElement.classList.add('dark');
         body.style.background = '#000000';
         root.style.setProperty('--color-bg-dark', '#000000');
         root.style.setProperty('--color-bg-darker', '#0a0a0a');
@@ -498,6 +482,7 @@ themeToggle.addEventListener('click', () => {
 
     } else {
         // Light mode - Premium daylight theme
+        document.documentElement.classList.remove('dark');
         body.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
         root.style.setProperty('--color-bg-dark', '#ffffff');
         root.style.setProperty('--color-bg-darker', '#f8f9fa');
@@ -554,28 +539,34 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // ===== DOWNLOAD RESUME =====
-document.getElementById('download-resume').addEventListener('click', (e) => {
-    e.preventDefault();
+const downloadResumeBtn = document.getElementById('download-resume');
+if (downloadResumeBtn) {
+    downloadResumeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
 
-    const link = document.createElement('a');
-    link.href = 'resume.pdf';
-    link.download = 'Riya_Jagani_Resume.pdf';
-    link.click();
+        const link = document.createElement('a');
+        link.href = 'resume.pdf';
+        link.download = 'Riya_Jagani_Resume.pdf';
+        link.click();
 
-    showToast('Downloading resume... 📄', 'success');
-});
+        showToast('Downloading resume... 📄', 'success');
+    });
+}
 
 // Download button in Resume section
-document.getElementById('download-resume-btn').addEventListener('click', (e) => {
-    e.preventDefault();
+const downloadResumeBtnSection = document.getElementById('download-resume-btn');
+if (downloadResumeBtnSection) {
+    downloadResumeBtnSection.addEventListener('click', (e) => {
+        e.preventDefault();
 
-    const link = document.createElement('a');
-    link.href = 'resume.pdf';
-    link.download = 'Riya_Jagani_Resume.pdf';
-    link.click();
+        const link = document.createElement('a');
+        link.href = 'resume.pdf';
+        link.download = 'Riya_Jagani_Resume.pdf';
+        link.click();
 
-    showToast('Downloading resume... 📄', 'success');
-});
+        showToast('Downloading resume... 📄', 'success');
+    });
+}
 
 
 // ===== PARALLAX EFFECT ON SCROLL =====
@@ -613,32 +604,58 @@ console.log('%cB.Tech Computer Engineering @ CHARUSAT (GPA: 9.01/10.00)', 'color
 console.log('%cFull-Stack Developer | ML Engineer | Competitive Badminton Player', 'color: #06b6d4; font-size: 14px;');
 console.log('%cBuilt with ❤️ using Vanilla JS, GSAP, and Three.js', 'color: #10b981; font-size: 12px;');
 
-// ===== LOADING ANIMATION =====
-window.addEventListener('load', () => {
-    gsap.to('body', {
-        opacity: 1,
-        duration: 0.5
+// ===== HERO AND LOADING ANIMATION =====
+const initHero = () => {
+    // Generate hero title letters first to match 21st dev prompt
+    const title = "Riya Jagani";
+    const words = title.split(" ");
+    const heroTitleContainer = document.getElementById("hero-title-words");
+    const letterAnimConfig = [];
+    
+    if (heroTitleContainer) {
+        words.forEach((word, wordIndex) => {
+            const wordSpan = document.createElement("span");
+            wordSpan.className = "inline-block mr-4 last:mr-0 text-neutral-900 dark:text-white";
+            word.split("").forEach((letter, letterIndex) => {
+                const letterSpan = document.createElement("span");
+                // Applying the Tailwind styling for letters from the requested React component
+                letterSpan.className = "inline-block text-transparent bg-clip-text bg-gradient-to-r from-neutral-900 to-neutral-700/80 dark:from-white dark:to-white/80";
+                letterSpan.innerHTML = letter === " " ? "&nbsp;" : letter;
+                wordSpan.appendChild(letterSpan);
+                
+                // Save config for gsap animation (matching Framer Motion delay)
+                letterAnimConfig.push({
+                    el: letterSpan,
+                    delay: wordIndex * 0.1 + letterIndex * 0.03
+                });
+            });
+            heroTitleContainer.appendChild(wordSpan);
+        });
+    }
+
+    gsap.to('body', { opacity: 1, duration: 0.5 });
+    
+    // Fade in the hero section overall
+    gsap.to('#hero-animated-content', { opacity: 1, duration: 2 });
+    
+    // Spring animation for letters
+    letterAnimConfig.forEach(item => {
+        gsap.fromTo(item.el, 
+            { y: 100, opacity: 0 },
+            { 
+                y: 0, 
+                opacity: 1, 
+                duration: 1.2, 
+                delay: item.delay,
+                ease: "elastic.out(1, 0.5)" // Emulates framer motion spring
+            }
+        );
     });
 
-    // Animate hero elements
     const tl = gsap.timeline();
-    tl.from('.hero-title', {
-        y: 100,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out'
-    })
-        .from('.hero-subtitle', {
-            y: 50,
-            opacity: 0,
-            duration: 0.8,
-            ease: 'power3.out'
-        }, '-=0.5')
-        .from('.cta-buttons .magnetic-btn', {
-            y: 30,
-            opacity: 0,
-            stagger: 0.2,
-            duration: 0.6,
-            ease: 'back.out'
-        }, '-=0.4');
-});
+    tl.from('.hero-subtitle', { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out', delay: 0.8 })
+      .from('.cta-buttons', { y: 20, opacity: 0, duration: 0.6, ease: 'back.out' }, '-=0.4');
+};
+
+// Initialize immediately since script is deferred/at end of body
+initHero();
