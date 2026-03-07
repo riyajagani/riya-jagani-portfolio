@@ -275,34 +275,300 @@ gsap.from('.skill-card', {
     ease: 'power3.out'
 });
 
-// Project cards with tilt
-document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+// ===== RADIAL ORBITAL TIMELINE =====
+const timelineProjects = [
+  {
+    id: 1,
+    title: "LeukoScan – AI-Based Leukemia Detection",
+    date: "Ongoing",
+    content: "AI-powered leukemia classification system utilizing the PERN Stack, Python (scikit-learn, XGBoost), Pandas, and NumPy. Features comprehensive confidence validation, JWT authentication, and interactive outcome analytics.",
+    category: "AI/ML",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+    relatedIds: [2, 5],
+    status: "in-progress",
+    energy: 100,
+    link: null
+  },
+  {
+    id: 2,
+    title: "Satellite Ground Prediction",
+    date: "2024",
+    content: "Semantic segmentation model for land-cover classification from satellite imagery. Implemented DeepLabV3+ with EfficientNet-B3 backbone in PyTorch, utilizing Albumentations, and achieved 84.66% accuracy and 0.582 mIoU.",
+    category: "Deep Learning",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a3.5 3.5 0 0 1 3.163 5h-6.326A3.5 3.5 0 0 1 12 2.5z"/><path d="m10 10-2.5-2.5"/><path d="m14 10 2.5-2.5"/><circle cx="12" cy="12" r="2"/><path d="M14 14.5 19 20"/><path d="M10 14.5 5 20"/></svg>`,
+    relatedIds: [1, 3],
+    status: "completed",
+    energy: 90,
+    link: "https://github.com/riyajagani/Satellite-Image-Segmentation"
+  },
+  {
+    id: 3,
+    title: "Real-Time Multi-Object Tracking",
+    date: "2024",
+    content: "Multi-object tracking (MOT) pipeline integrating YOLOv8 for detection and BoT-SORT for robust tracking on MOT15 datasets. Extracted PyTorch embeddings and evaluated with lapx, achieving 55.6% MOTA at 30 FPS.",
+    category: "Computer Vision",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`,
+    relatedIds: [2, 5],
+    status: "completed",
+    energy: 85,
+    link: "https://github.com/riyajagani/Multi-Object-Tracking-in-MOT15-Using-YOLOv8x-with-Enhanced-ByteTrack-Integration-"
+  },
+  {
+    id: 4,
+    title: "SugamProducts - E-Commerce",
+    date: "2023",
+    content: "Scalable food flavoring e-commerce platform built using HTML, CSS, JavaScript, and Firebase for real-time database management and user authentication.",
+    category: "Web Dev",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+    relatedIds: [],
+    status: "completed",
+    energy: 70,
+    link: "https://github.com/riyajagani/Sugam_Products"
+  },
+  {
+    id: 5,
+    title: "3D Object Reconstruction",
+    date: "2024",
+    content: "3D reconstruction from a single image using deformable implicit representation. Developed with Python, PyTorch, and CUDA to extract high-resolution meshes without explicit voxel grids.",
+    category: "3D Graphics",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+    relatedIds: [1, 3],
+    status: "completed",
+    energy: 80,
+    link: "https://github.com/riyajagani/3D-Object-Reconstruction"
+  }
+];
 
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
+let rotationAngle = 0;
+let autoRotate = true;
+let expandedItems = {};
+let pulseEffect = {};
+let orbitAnimationFrame;
 
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-
-        gsap.to(card, {
-            rotateX: rotateX,
-            rotateY: rotateY,
-            duration: 0.3,
-            transformPerspective: 1000
+function initRadialTimeline() {
+    const nodesWrapper = document.getElementById('timeline-nodes');
+    const container = document.getElementById('radial-container');
+    if (!nodesWrapper) return;
+    
+    timelineProjects.forEach((item, index) => {
+        const isCompleted = item.status === "completed";
+        const isProgress = item.status === "in-progress";
+        const statusClass = isCompleted ? "text-white bg-black border-white" : isProgress ? "text-black bg-white border-black" : "text-white bg-black/40 border-white/50";
+        const statusText = isCompleted ? "COMPLETE" : isProgress ? "IN PROGRESS" : "PENDING";
+        
+        const nodeDiv = document.createElement('div');
+        nodeDiv.className = `absolute timeline-node`;
+        nodeDiv.id = `node-${item.id}`;
+        
+        nodeDiv.innerHTML = `
+            <div class="node-pulse absolute rounded-full -inset-1" style="background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%); width: ${item.energy * 0.5 + 56}px; height: ${item.energy * 0.5 + 56}px; left: -${(item.energy * 0.5) / 2}px; top: -${(item.energy * 0.5) / 2}px;"></div>
+            
+            <div class="node-icon-wrapper w-14 h-14 rounded-full flex items-center justify-center bg-black text-white border-2 border-white/40 shadow-lg relative z-20">
+                ${item.icon}
+            </div>
+            
+            <div class="node-title absolute top-16 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] md:text-xs font-semibold tracking-wider text-white/70 z-20">
+                ${item.title.substring(0, 15)}...
+            </div>
+            
+            <div class="card-dropdown hidden absolute top-32 left-1/2 -translate-x-1/2 w-[280px] md:w-72 rounded-xl text-left z-50 text-white overflow-visible opacity-0 transform translate-y-4 transition-all duration-300 pointer-events-none">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-px h-6 bg-white/50"></div>
+                <div class="p-4 border-b border-white/10">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold tracking-wider ${statusClass}">${statusText}</span>
+                        <span class="text-[10px] font-mono text-white/50">${item.date}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-1 leading-tight">${item.title}</h3>
+                </div>
+                <div class="p-4 pt-3">
+                    <p class="text-[11px] text-white/80 leading-relaxed mb-4">${item.content}</p>
+                    
+                    ${item.link ? `
+                    <div class="mt-4 pt-3 border-t border-white/10 flex justify-end">
+                        <a href="${item.link}" target="_blank" class="inline-flex items-center justify-center rounded-md text-[10px] font-medium transition-colors bg-white text-black hover:bg-neutral-200 h-6 px-3 pointer-events-auto">
+                            View Project
+                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" class="ml-1" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </div>` : ''}
+                </div>
+            </div>
+        `;
+        
+        nodeDiv.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleItem(item.id);
         });
+        
+        nodesWrapper.appendChild(nodeDiv);
     });
 
-    card.addEventListener('mouseleave', () => {
-        gsap.to(card, {
-            rotateX: 0,
-            rotateY: 0,
-            duration: 0.5
+    container.addEventListener('click', (e) => {
+        if (!e.target.closest('.card-dropdown')) {
+            clearSelection();
+        }
+    });
+
+    updatePositions();
+}
+
+function clearSelection() {
+    expandedItems = {};
+    pulseEffect = {};
+    autoRotate = true;
+    updateDOM();
+}
+
+function toggleItem(id) {
+    if (expandedItems[id]) {
+        clearSelection();
+    } else {
+        expandedItems = {};
+        expandedItems[id] = true;
+        autoRotate = false;
+        
+        const item = timelineProjects.find(i => i.id === id);
+        pulseEffect = {};
+        if (item && item.relatedIds) {
+            item.relatedIds.forEach(relId => pulseEffect[relId] = true);
+        }
+        
+        centerViewOnNode(id);
+    }
+    updateDOM();
+}
+
+function centerViewOnNode(nodeId) {
+    const nodeIndex = timelineProjects.findIndex((item) => item.id === nodeId);
+    const totalNodes = timelineProjects.length;
+    const targetAngle = (nodeIndex / totalNodes) * 360;
+    
+    const obj = { angle: rotationAngle };
+    const desiredAngle = 270 - targetAngle;
+    
+    let diff = (desiredAngle - obj.angle) % 360;
+    if (diff < -180) diff += 360;
+    if (diff > 180) diff -= 360;
+    
+    gsap.to(obj, {
+        angle: obj.angle + diff,
+        duration: 0.8,
+        ease: "power2.inOut",
+        onUpdate: () => {
+            rotationAngle = obj.angle;
+            updatePositions(false);
+        }
+    });
+}
+
+function updatePositions(increment = true) {
+    if (autoRotate && increment) {
+        rotationAngle = (rotationAngle + 0.15) % 360;
+    }
+    
+    const isMobile = window.innerWidth < 768;
+    const baseRadius = isMobile ? 150 : 280;
+    
+    timelineProjects.forEach((item, index) => {
+        const node = document.getElementById(`node-${item.id}`);
+        if (!node) return;
+        
+        const total = timelineProjects.length;
+        const angle = ((index / total) * 360 + rotationAngle) % 360;
+        const radian = (angle * Math.PI) / 180;
+        
+        const radius = baseRadius + (index % 2 === 0 ? 35 : -35);
+        
+        const x = radius * Math.cos(radian);
+        const y = radius * Math.sin(radian);
+        
+        const zIndex = Math.round(100 + 50 * Math.sin(radian));
+        const opacity = Math.max(0.3, Math.min(1, 0.4 + 0.6 * ((1 + Math.sin(radian)) / 2)));
+        
+        const isExpanded = expandedItems[item.id];
+        
+        gsap.set(node, {
+            x: x,
+            y: y,
+            zIndex: isExpanded ? 200 : zIndex,
+            opacity: isExpanded ? 1 : opacity
         });
     });
+    
+    if (autoRotate || increment) {
+        orbitAnimationFrame = requestAnimationFrame(() => updatePositions(true));
+    }
+}
+
+function updateDOM() {
+    timelineProjects.forEach((item) => {
+        const node = document.getElementById(`node-${item.id}`);
+        if (!node) return;
+        
+        const isExpanded = expandedItems[item.id];
+        const isRelated = pulseEffect[item.id];
+        
+        const iconWrapper = node.querySelector('.node-icon-wrapper');
+        const title = node.querySelector('.node-title');
+        const card = node.querySelector('.card-dropdown');
+        const pulser = node.querySelector('.node-pulse');
+        
+        if (isExpanded) {
+            iconWrapper.className = "node-icon-wrapper w-14 h-14 rounded-full flex items-center justify-center bg-white text-black border-2 border-white shadow-[0_0_20px_rgba(255,255,255,0.5)] relative z-50 scale-150";
+            title.className = "node-title absolute top-24 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-bold tracking-wider text-white z-50 scale-125 pt-1";
+            title.innerHTML = item.title.substring(0, 20) + (item.title.length > 20 ? "..." : "");
+            
+            card.classList.remove('hidden');
+            setTimeout(() => {
+                card.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                card.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            }, 10);
+            
+            pulser.classList.remove('animate-pulse');
+            pulser.classList.add('hidden');
+        } else if (isRelated) {
+            iconWrapper.className = "node-icon-wrapper w-14 h-14 rounded-full flex items-center justify-center bg-white/80 text-black border-2 border-white shadow-[0_0_15px_rgba(0,217,255,0.4)] relative z-20 scale-110";
+            title.className = "node-title absolute top-20 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-semibold tracking-wider text-white z-20";
+            title.innerHTML = item.title.substring(0, 15) + "...";
+            
+            card.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            card.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            setTimeout(() => card.classList.add('hidden'), 300);
+            
+            pulser.classList.add('animate-pulse', 'duration-1000');
+            pulser.classList.remove('hidden');
+        } else {
+            const hasActive = Object.keys(expandedItems).length > 0;
+            const dimClass = hasActive ? "opacity-30" : "";
+            
+            iconWrapper.className = `node-icon-wrapper w-14 h-14 rounded-full flex items-center justify-center bg-black text-white border-2 border-white/40 shadow-lg relative z-20 ${dimClass}`;
+            title.className = `node-title absolute top-16 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] md:text-xs font-semibold tracking-wider text-white/70 z-20 ${dimClass}`;
+            title.innerHTML = item.title.substring(0, 15) + "...";
+            
+            card.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            card.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            setTimeout(() => card.classList.add('hidden'), 300);
+            
+            pulser.classList.remove('animate-pulse', 'duration-1000');
+            pulser.classList.remove('hidden');
+        }
+    });
+
+    if (Object.keys(expandedItems).length === 0 && !autoRotate) {
+        autoRotate = true;
+        updatePositions(true);
+    }
+}
+
+if (document.readyState === 'complete') {
+    initRadialTimeline();
+} else {
+    document.addEventListener('DOMContentLoaded', initRadialTimeline);
+}
+
+window.addEventListener('resize', () => {
+    if (Object.keys(expandedItems).length === 0) {
+        updatePositions(false);
+    }
 });
 
 // Timeline animation
@@ -337,72 +603,7 @@ counters.forEach(counter => {
     });
 });
 
-// ===== PROJECT MODAL =====
-const modal = document.getElementById('project-modal');
-const modalBody = document.getElementById('modal-body');
-const modalClose = document.querySelector('.modal-close');
-
-document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('click', () => {
-        const projectId = card.getAttribute('data-project');
-        const project = CONFIG.projectData[projectId];
-
-        if (project) {
-            showProjectModal(project);
-        }
-    });
-});
-
-function showProjectModal(project) {
-    const metricsHTML = project.metrics.map(m => `
-        <div class="stat">
-            <span class="stat-value">${m.value}</span>
-            <span class="stat-label">${m.label}</span>
-        </div>
-    `).join('');
-
-    const techHTML = project.tech.map(t => `<span class="tech-badge">${t}</span>`).join('');
-
-    modalBody.innerHTML = `
-        <h2 class="text-4xl font-bold mb-4 gradient-text">${project.title}</h2>
-        <p class="text-lg text-gray-300 mb-6">${project.description}</p>
-        
-        <h3 class="text-2xl font-bold mb-3">Technologies Used</h3>
-        <div class="flex flex-wrap gap-2 mb-6">
-            ${techHTML}
-        </div>
-        
-        <h3 class="text-2xl font-bold mb-3">Key Metrics</h3>
-        <div class="flex flex-wrap gap-6 mb-6">
-            ${metricsHTML}
-        </div>
-        
-        <h3 class="text-2xl font-bold mb-3">Outcome</h3>
-        <p class="text-lg text-gray-300 mb-6">${project.outcome}</p>
-        
-        <a href="${project.github}" target="_blank" class="magnetic-btn primary-btn">
-            <span>View on GitHub</span>
-            <div class="btn-glow"></div>
-        </a>
-    `;
-
-    modal.classList.remove('hidden');
-    modal.classList.add('active');
-}
-
-modalClose.addEventListener('click', () => {
-    modal.classList.remove('active');
-    setTimeout(() => {
-        modal.classList.add('hidden');
-    }, 300);
-});
-
-modal.querySelector('.modal-overlay').addEventListener('click', () => {
-    modal.classList.remove('active');
-    setTimeout(() => {
-        modal.classList.add('hidden');
-    }, 300);
-});
+// Old project modal interactions removed
 
 // ===== COPY EMAIL BUTTON =====
 const copyEmailBtn = document.getElementById('copy-email-btn');

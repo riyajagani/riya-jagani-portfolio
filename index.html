@@ -264,105 +264,31 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section-padding relative">
-        <div class="container mx-auto px-6">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Projects Section - Radial Orbital Timeline -->
+    <section id="projects" class="section-padding relative min-h-screen bg-black overflow-hidden flex flex-col justify-center">
+        <!-- Floating overlay for particles/paths to sit behind -->
+        <div class="absolute inset-0 z-0 opacity-30 pointer-events-none" id="projects-background"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 w-full flex-grow flex flex-col items-center justify-center py-10" id="radial-container">
+            <h2 class="section-title w-full text-center text-4xl font-bold mb-4 font-outfit gradient-text">Featured Projects</h2>
+            <p class="text-center text-gray-400 mb-12 max-w-2xl">Click on a node to view project details.</p>
+            
+            <div class="relative w-full max-w-5xl h-[500px] md:h-[600px] flex items-center justify-center mt-4 md:mt-8">
+                <div id="orbit-ref" class="absolute w-full h-full flex items-center justify-center" style="perspective: 1000px; transform: translate(0px, 0px);">
+                    <!-- Central Core -->
+                    <div class="absolute w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 via-blue-500 to-teal-500 animate-pulse flex items-center justify-center z-10">
+                        <div class="absolute w-20 h-20 rounded-full border border-white/20 animate-ping opacity-70"></div>
+                        <div class="absolute w-24 h-24 rounded-full border border-white/10 animate-ping opacity-50" style="animation-delay: 0.5s;"></div>
+                        <div class="w-8 h-8 rounded-full bg-white/80 backdrop-blur-md"></div>
+                    </div>
 
-                <!-- Project 1: LeukoScan - AI Leukemia Detection -->
-                <div class="project-card glass-card p-6 cursor-pointer" data-project="1">
-                    <div class="project-image gradient-bg mb-4 flex items-center justify-center">
-                        <svg class="w-24 h-24 text-neutral-800 dark:text-neutral-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <!-- Medical/AI Icon -->
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2 gradient-text">LeukoScan — AI Leukemia Detection</h3>
-                    <p class="text-gray-300 mb-4">AI-powered leukemia classification system with confidence validation and outcome analytics.</p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="tech-badge">PERN Stack</span>
-                        <span class="tech-badge">Python</span>
-                        <span class="tech-badge">XGBoost</span>
-                        <span class="tech-badge">scikit-learn</span>
-                    </div>
-                    <div class="project-stats mb-4">
-                        <div class="stat">
-                            <span class="stat-value">AI</span>
-                            <span class="stat-label">System</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value">Ongoing</span>
-                            <span class="stat-label">Status</span>
-                        </div>
-                    </div>
-                    <button class="project-btn magnetic-btn">
-                        <span>View Details</span>
-                    </button>
+                    <!-- Orbital Rings -->
+                    <div class="absolute w-[300px] md:w-[450px] h-[300px] md:h-[450px] rounded-full border border-white/10 border-dashed opacity-50"></div>
+                    <div class="absolute w-[450px] md:w-[650px] h-[450px] md:h-[650px] rounded-full border border-white/5 border-dotted opacity-30"></div>
+
+                    <!-- Nodes wrapper -->
+                    <div id="timeline-nodes" class="absolute inset-0 flex items-center justify-center"></div>
                 </div>
-
-                <!-- Project 2: Satellite Land Segmentation -->
-                <div class="project-card glass-card p-6 cursor-pointer" data-project="2">
-                    <div class="project-image gradient-bg mb-4 flex items-center justify-center">
-                        <svg class="w-24 h-24 text-neutral-800 dark:text-neutral-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2 gradient-text">Satellite Ground Prediction & Land Segmentation</h3>
-                    <p class="text-gray-300 mb-4">Built semantic segmentation model for land-cover classification using DeepLabV3+ and EfficientNet-B3 backbone.</p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="tech-badge">Python</span>
-                        <span class="tech-badge">PyTorch</span>
-                        <span class="tech-badge">DeepLabV3+</span>
-                        <span class="tech-badge">EfficientNet-B3</span>
-                    </div>
-                    <div class="project-stats mb-4">
-                        <div class="stat">
-                            <span class="stat-value">84.66%</span>
-                            <span class="stat-label">Accuracy</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value">0.582</span>
-                            <span class="stat-label">mIoU</span>
-                        </div>
-                    </div>
-                    <button class="project-btn magnetic-btn">
-                        <span>View Details</span>
-                    </button>
-                </div>
-
-                <!-- Project 3: Real-Time Multi-Object Tracking -->
-                <div class="project-card glass-card p-6 cursor-pointer" data-project="3">
-                    <div class="project-image gradient-bg mb-4 flex items-center justify-center">
-                        <svg class="w-24 h-24 text-neutral-800 dark:text-neutral-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2 gradient-text">Real-Time Multi-Object Tracking</h3>
-                    <p class="text-gray-300 mb-4">Implemented pedestrian tracking on MOT datasets using YOLOv8 for detection and BoT-SORT algorithm.</p>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="tech-badge">YOLOv8</span>
-                        <span class="tech-badge">BoT-SORT</span>
-                        <span class="tech-badge">OpenCV</span>
-                    </div>
-                    <div class="project-stats mb-4">
-                        <div class="stat">
-                            <span class="stat-value">55.6%</span>
-                            <span class="stat-label">MOTA</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value">30 FPS</span>
-                            <span class="stat-label">Performance</span>
-                        </div>
-                    </div>
-                    <button class="project-btn magnetic-btn">
-                        <span>View Details</span>
-                    </button>
-                </div>
-
             </div>
         </div>
     </section>
